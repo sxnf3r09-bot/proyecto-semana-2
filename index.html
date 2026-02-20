@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plataforma Fintech - Gestión de Clientes</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="container">
+
+  <div class="header">
+    <h2>💰 Plataforma Fintech - Gestión de Clientes</h2>
+    <div class="stats">
+      <div>Total Clientes: <span id="totalClientes">0</span></div>
+      <div>Activos: <span id="activos">0</span></div>
+      <div>Inactivos: <span id="inactivos">0</span></div>
+      <div>Total Ahorrado: $<span id="totalAhorrado">0</span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Registrar Cliente</h3>
+
+    <form id="formCliente">
+      <input type="hidden" id="editId">
+
+      <label>Nombre</label>
+      <input type="text" id="nombre" required>
+
+      <label>Email</label>
+      <input type="email" id="email" required>
+
+      <label>Servicio</label>
+      <select id="servicio">
+        <option>Ahorro Automático</option>
+        <option>Inversión Digital</option>
+        <option>Microcrédito</option>
+      </select>
+
+      <label>Monto Inicial</label>
+      <input type="number" id="ahorro" required>
+
+      <button type="submit">Guardar Cliente</button>
+    </form>
+  </div>
+
+  <div class="card">
+    <h3>Lista de Clientes</h3>
+
+    <input type="text" id="buscar" placeholder="Buscar cliente...">
+
+    <select id="filtroEstado">
+      <option value="">Todos los Estados</option>
+      <option>Activo</option>
+      <option>Inactivo</option>
+    </select>
+
+    <select id="ordenar">
+      <option value="">Ordenar por</option>
+      <option value="mayor">Mayor Ahorro</option>
+      <option value="menor">Menor Ahorro</option>
+    </select>
+
+    <button onclick="resetSistema()" class="reset">Reiniciar Sistema</button>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Nombre</th>
+          <th>Email</th>
+          <th>Servicio</th>
+          <th>Ahorro</th>
+          <th>Estado</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody id="tabla"></tbody>
+    </table>
+
+  </div>
+
+</div>
+
+<script src="proyecto.js"></script>
+</body>
+</html>
